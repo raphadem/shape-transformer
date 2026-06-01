@@ -15,7 +15,7 @@ export default function Quadrant({
 }) {
   return (
     <div
-      className={`quadrant ${id}`}
+      className={`quadrant ${id} ${isDragOver ? 'drag-over' : ''}`}
       onDragOver={(e) => onDragOver(e, id)}
       onDragLeave={onDragLeave}
       onDrop={(e) => onDrop(e, id)}

@@ -73,6 +73,13 @@ body {
   color: black;
 }
 
+/* Highlight target quadrant during drag */
+.quadrant.drag-over {
+  border-color: blue;
+  background-color: #eff6ff;
+  transform: scale(0.99);
+}
+
 
 /* Shapes Placement Area */
 .shapes-container {
@@ -104,6 +111,16 @@ body {
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
 }
 
+.shape-wrapper:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  border-color: #d1d5db;
+}
+
+.shape-wrapper:active {
+  cursor: grabbing;
+}
+
 /* Shape Rendering */
 .shape-svg {
   width: 50px;
@@ -116,4 +133,16 @@ body {
   font-weight: 500;
   color: gray;
   margin-top: 4px;
+}
+
+/* Responsive adjustment for small laptops / screens */
+@media (max-width: 640px) {
+  .quadrant-grid {
+    grid-template-columns: 1fr;
+    grid-template-rows: repeat(4, 1fr);
+    overflow-y: auto;
+  }
+  .app-container {
+    height: auto;
+  }
 }
