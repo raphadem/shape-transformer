@@ -7,10 +7,18 @@ export default function Quadrant({
   name,
   label,
   shapes,
+  isDragOver,
+  onDragOver,
+  onDragLeave,
+  onDrop,
+  onDragStartShape,
 }) {
   return (
     <div
       className={`quadrant ${id}`}
+      onDragOver={(e) => onDragOver(e, id)}
+      onDragLeave={onDragLeave}
+      onDrop={(e) => onDrop(e, id)}
     >
       <h2 className="quadrant-title">
         {name} <span className="shape-hint">({label})</span>
@@ -23,6 +31,7 @@ export default function Quadrant({
             id={shape.id}
             name={shape.name}
             type={shape.type}
+            onDragStart={onDragStartShape}
           />
         ))}
         {shapes.length === 0 && (

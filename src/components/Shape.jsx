@@ -33,10 +33,12 @@ const ShapeSVG = ({ type }) => {
 };
 
 // Shape component representing a single draggable shape card
-export default function Shape({ id, name, type }) {
+export default function Shape({ id, name, type, onDragStart }) {
   return (
     <div
       className="shape-wrapper"
+      draggable
+      onDragStart={(e) => onDragStart(e, id)}
       title={`${name}`}
     >
       <ShapeSVG type={type} />

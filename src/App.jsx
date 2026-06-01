@@ -20,6 +20,56 @@ export default function App() {
     { id: 'shape-5', name: 'Shape 5', type: 'circle', quadrant: 'top-left' },
   ]);
 
+   // Keep track of the active drop target for drag-over styling highlights
+  const [activeOverQuadrant, setActiveOverQuadrant] = useState(null);
+
+  // Handle standard HTML5 drag-start event
+  const handleDragStart = (e, shapeId) => {
+    e.dataTransfer.setData('text/plain', shapeId);
+    e.dataTransfer.effectAllowed = 'move';
+  };
+
+  // Allow drop on drag-over
+  const handleDragOver = (e, quadrantId) => {
+    e.preventDefault();
+    if (activeOverQuadrant !== quadrantId) {
+      setActiveOverQuadrant(quadrantId);
+    }
+  };
+
+  // Reset drag-over state on drag-leave
+  const handleDragLeave = (e) => {
+    e.preventDefault();
+    setActiveOverQuadrant(null);
+  };
+
+  // Process dropping a shape into a new quadrant
+  const handleDrop = (e, targetQuadrantId) => {
+    e.preventDefault();
+    setActiveOverQuadrant(null);
+    const shapeId = e.dataTransfer.getData('text/plain');
+
+    if (!shapeId) return;
+
+    setShapes((prevShapes) =>
+      prevShapes.map((shape) => {
+        if (shape.id === shapeId) {
+          // If shape is dropped in its current quadrant, do not modify it
+          if (shape.quadrant === targetQuadrantId) {
+            return shape;
+          }
+          // Otherwise, transform the shape to match the new quadrant
+          return {
+            ...shape,
+            quadrant: targetQuadrantId,
+            type: QUADRANTS[targetQuadrantId].shape,
+          };
+        }
+        return shape;
+      })
+    );
+  };
+
   return (
     <div className="app-container">
       <header className="app-header">
@@ -32,6 +82,7 @@ export default function App() {
       <main className="quadrant-grid">
         {Object.values(QUADRANTS).map((quad) => {
           const quadrantShapes = shapes.filter((shape) => shape.quadrant === quad.id);
+          const isDragOver = activeOverQuadrant === quad.id;
 
           return (
             <Quadrant
@@ -40,6 +91,11 @@ export default function App() {
               name={quad.name}
               label={quad.label}
               shapes={quadrantShapes}
+              isDragOver={isDragOver}
+              onDragOver={handleDragOver}
+              onDragLeave={handleDragLeave}
+              onDrop={handleDrop}
+              onDragStartShape={handleDragStart}
             />
           );
         })}
