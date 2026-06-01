@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import Quadrant from './components/Quadrant.jsx';
+import './App.css'
 
 // Association table for quadrants and their target shape types
 const QUADRANTS = {
